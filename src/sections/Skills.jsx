@@ -1,60 +1,58 @@
-import AnimatedCard from '../components/AnimatedCard.jsx';
 import Container from '../components/Container.jsx';
+import Reveal from '../components/Reveal.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
-import { aiTools, frontendSkills, tools } from '../data/portfolioData.js';
+import { skillGroups } from '../data/portfolioData.js';
 
 export default function Skills() {
   return (
-    <Container id="skills" className="py-20">
+    <Container id="skills" aria-labelledby="skills-title">
       <SectionHeading
+        id="skills-title"
+        index="02"
         eyebrow="Skills"
-        title="Modern frontend stack with product delivery discipline."
-        description="A practical toolkit for building scalable React interfaces, dashboards, and responsive web applications."
+        title="A frontend-first toolkit, backed by full-stack fundamentals."
+        description="The technologies I use day to day, plus the backend and tooling knowledge that helps me ship complete features."
       />
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
-        {frontendSkills.map((skill, index) => (
-          <AnimatedCard key={skill.name} delay={index * 0.025} className="p-5">
-            <div className="flex items-center justify-between gap-4">
-              <h3 className="font-bold text-ink-900 dark:text-white">{skill.name}</h3>
-              <span className="text-sm font-bold text-brand-600 dark:text-mint-400">{skill.level}%</span>
-            </div>
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+
+      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map(({ title, icon: Icon, skills, featured, wide }, i) => (
+          <Reveal
+            key={title}
+            delay={i * 60}
+            className={`group panel relative overflow-hidden p-6 transition-colors duration-300 hover:border-fg/20 ${
+              featured ? 'sm:col-span-2 lg:col-span-1 lg:row-span-3' : ''
+            } ${wide ? 'sm:col-span-2' : ''}`}
+          >
+            {featured ? (
               <div
-                className="h-full rounded-full bg-gradient-to-r from-brand-600 to-mint-400"
-                style={{ width: `${skill.level}%` }}
+                className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-accent/10 blur-3xl"
                 aria-hidden="true"
               />
+            ) : null}
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface-2 text-muted transition-colors group-hover:text-accent">
+                <Icon size={17} aria-hidden="true" />
+              </span>
+              <h3 className="text-[15px] font-medium text-fg">{title}</h3>
+              <span className="ml-auto font-mono text-xs text-subtle">{String(skills.length).padStart(2, '0')}</span>
             </div>
-          </AnimatedCard>
+
+            <ul className={`mt-6 flex flex-wrap gap-2 ${featured ? 'lg:mt-8 lg:flex-col lg:gap-0' : ''}`}>
+              {skills.map((skill) => (
+                <li
+                  key={skill}
+                  className={
+                    featured
+                      ? 'chip lg:rounded-none lg:border-0 lg:border-b lg:border-line lg:bg-transparent lg:px-0 lg:py-3 lg:text-base lg:text-fg lg:last:border-0'
+                      : 'chip hover:border-fg/20 hover:text-fg'
+                  }
+                >
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         ))}
-      </div>
-      <div className="mt-8 grid gap-5 lg:grid-cols-2">
-        <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-white/[0.04]">
-          <h3 className="text-lg font-extrabold text-ink-900 dark:text-white">Tools</h3>
-          <div className="mt-5 flex flex-wrap gap-3">
-            {tools.map((tool) => (
-              <span
-                key={tool}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-700 transition hover:-translate-y-0.5 hover:border-brand-500 dark:border-slate-700 dark:bg-white/5 dark:text-slate-200 dark:hover:border-mint-400"
-              >
-                {tool}
-              </span>
-            ))}
-          </div>
-        </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-white/[0.04]">
-          <h3 className="text-lg font-extrabold text-ink-900 dark:text-white">AI Tools</h3>
-          <div className="mt-5 flex flex-wrap gap-3">
-            {aiTools.map((tool) => (
-              <span
-                key={tool}
-                className="rounded-lg border border-brand-500/20 bg-brand-500/10 px-4 py-2 text-sm font-bold text-brand-600 transition hover:-translate-y-0.5 hover:border-brand-500 dark:border-mint-400/20 dark:bg-mint-400/10 dark:text-mint-400 dark:hover:border-mint-400"
-              >
-                {tool}
-              </span>
-            ))}
-          </div>
-        </div>
       </div>
     </Container>
   );

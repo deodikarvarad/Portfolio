@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react';
 
+// Dark is the default; only an explicit "light" choice is remembered.
 const getInitialTheme = () => {
-  if (typeof window === 'undefined') return false;
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme) return savedTheme === 'dark';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (typeof window === 'undefined') return true;
+  try {
+    return localStorage.getItem('theme') !== 'light';
+  } catch {
+    return true;
+  }
 };
 
 export function useDarkMode() {
@@ -12,8 +15,12 @@ export function useDarkMode() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch {
+      /* storage unavailable (private mode) — theme still applies for this visit */
+    }
   }, [isDark]);
 
-  return { isDark, setIsDark };
+  return { isDark, toggle: () => setIsDark((current) => !current) };
 }

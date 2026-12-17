@@ -1,46 +1,59 @@
-import { motion } from 'framer-motion';
-import { CheckCircle2 } from 'lucide-react';
 import Container from '../components/Container.jsx';
+import Reveal from '../components/Reveal.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
-
-const focusAreas = [
-  'React.js application development',
-  'Redux Toolkit and Context API state management',
-  'REST API integration for production workflows',
-  'Responsive UI development with Tailwind CSS',
-  'Performance optimization and cross-browser polish',
-];
+import casualPhoto from '../assets/varad-casual.jpg';
+import { about } from '../data/portfolioData.js';
 
 export default function About() {
   return (
-    <Container id="about" className="py-20">
-      <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-        <SectionHeading
-          eyebrow="About Me"
-          title="Frontend engineer building reliable React experiences for real users."
-          description="I am a React Developer with 1+ year of experience building healthcare applications where clarity, speed, and responsive UI matter every day."
-        />
-        <motion.div
-          className="rounded-lg border border-slate-200 bg-white p-6 shadow-soft dark:border-slate-800 dark:bg-white/[0.04] sm:p-8"
-          initial={{ opacity: 0, x: 28 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.55 }}
-        >
-          <p className="text-base leading-8 text-slate-600 dark:text-slate-300 sm:text-lg">
-            My work focuses on building maintainable React interfaces with reusable components, predictable state
-            management, API-connected data flows, and polished responsive layouts. I enjoy turning complex product
-            requirements into clean frontend experiences that feel fast, accessible, and easy to use.
-          </p>
-          <div className="mt-7 grid gap-4 sm:grid-cols-2">
-            {focusAreas.map((area) => (
-              <div key={area} className="flex gap-3 rounded-lg bg-slate-100 p-4 dark:bg-white/5">
-                <CheckCircle2 className="mt-0.5 shrink-0 text-brand-600 dark:text-mint-400" size={20} aria-hidden="true" />
-                <span className="text-sm font-semibold leading-6 text-slate-700 dark:text-slate-200">{area}</span>
+    <Container id="about" aria-labelledby="about-title">
+      <SectionHeading
+        id="about-title"
+        index="01"
+        eyebrow="About"
+        title="Engineering interfaces that are fast, clear and built to scale."
+      />
+
+      <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_20rem] lg:gap-16">
+        <Reveal className="space-y-5 text-pretty text-[17px] leading-relaxed text-muted">
+          {about.paragraphs.map((paragraph, i) => (
+            <p key={i} className={i === 0 ? 'text-fg' : ''}>
+              {paragraph}
+            </p>
+          ))}
+
+          <ul className="grid gap-4 pt-6 sm:grid-cols-3">
+            {about.principles.map((item, i) => (
+              <li key={item.title} className="border-t border-line pt-4">
+                <span className="font-mono text-xs text-accent">0{i + 1}</span>
+                <p className="mt-2 text-sm font-medium text-fg">{item.title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-subtle">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <Reveal delay={120} as="aside" className="space-y-6">
+          <figure className="overflow-hidden rounded-2xl border border-line bg-surface-2">
+            <img
+              src={casualPhoto}
+              alt="Varad Prasad Deodikar standing with arms crossed against a terracotta wall"
+              width="476"
+              height="548"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/4.2] w-full object-cover object-[50%_35%] grayscale-[15%] transition duration-500 hover:grayscale-0"
+            />
+          </figure>
+          <dl className="divide-y divide-line rounded-2xl border border-line bg-surface">
+            {about.facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col gap-0.5 px-5 py-3.5">
+                <dt className="eyebrow text-[10px]">{fact.label}</dt>
+                <dd className="text-sm text-fg">{fact.value}</dd>
               </div>
             ))}
-          </div>
-        </motion.div>
+          </dl>
+        </Reveal>
       </div>
     </Container>
   );

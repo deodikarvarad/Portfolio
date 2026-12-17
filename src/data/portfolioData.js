@@ -1,131 +1,140 @@
-import {
-  Activity,
-  Award,
-  Blocks,
-  BriefcaseBusiness,
-  Code2,
-  GraduationCap,
-  LayoutDashboard,
-  Mail,
-  Trophy,
-  ShieldCheck,
-  Zap,
-} from 'lucide-react';
+import { Bot, Database, LayoutTemplate, Layers, Server, Wrench } from 'lucide-react';
 
-export const frontendSkills = [
-  { name: 'React.js', level: 92 },
-  // { name: 'Next.js', level: 84 },
-  { name: 'JavaScript ES6+', level: 88 },
-  { name: 'Redux Toolkit', level: 86 },
-  { name: 'Context API', level: 82 },
-  { name: 'Tailwind CSS', level: 90 },
-  { name: 'HTML5', level: 94 },
-  { name: 'CSS3', level: 91 },
-  { name: 'REST API Integration', level: 87 },
-  { name: 'Responsive Design', level: 93 },
+/*
+ * All copy shown on the site lives here, so content updates never require
+ * touching component code.
+ */
+
+export const hero = {
+  headline: { lead: 'Frontend Developer crafting', accent: 'modern', tail: 'web experiences.' },
+  intro:
+    'I build responsive, scalable web applications with React.js, Next.js and Redux Toolkit — currently shipping healthcare portals at MyCLNQ Health.',
+};
+
+export const stats = [
+  { value: '2+', label: 'Years building production UIs' },
+  { value: '20+', label: 'REST APIs integrated' },
+  { value: '3', label: 'Featured products' },
 ];
 
-export const tools = ['Git', 'Jira', 'Bitbucket', 'Postman', 'VS Code'];
+export const about = {
+  paragraphs: [
+    'I’m a Frontend Developer with 2+ years of professional experience building responsive and scalable web applications using React.js, Next.js, JavaScript, Redux Toolkit and Tailwind CSS.',
+    'Most of my work is on healthcare products: administrative portals and provider tools where a clear interface directly affects someone’s workday. I build reusable UI components, integrate REST APIs, manage complex application state and tune performance, working closely with QA, backend developers and cross-functional teams.',
+    'I’m drawn to frontend engineering because it sits where product thinking meets code. I care about component architecture that scales, interfaces that stay fast, and details that make software feel considered. I also have foundational knowledge of Node.js, Express.js and MongoDB, which helps me reason about the full request lifecycle.',
+  ],
+  facts: [
+    { label: 'Based in', value: 'Pune, India' },
+    { label: 'Currently', value: 'Software Engineer – Frontend, MyCLNQ Health' },
+    { label: 'Focus', value: 'React.js · Next.js · Redux Toolkit' },
+    { label: 'Education', value: 'B.Tech, Information Technology (2025)' },
+  ],
+  principles: [
+    { title: 'Reusable by default', text: 'Components designed once, composed everywhere.' },
+    { title: 'Performance is a feature', text: 'Fewer re-renders, lighter bundles, faster screens.' },
+    { title: 'Built with the team', text: 'Clear handoffs with QA, backend and product.' },
+  ],
+};
 
-export const aiTools = ['Cursor', 'Claude', 'Codex', 'ChatGPT'];
-
-export const experienceHighlights = [
-  'Developed production healthcare applications using React.js',
-  'Built reusable component architecture for faster delivery and consistent UI quality.',
-  'Improved application performance by 25-35% through optimization and UI tuning.',
-  'Integrated 15+ REST APIs across admin and provider-facing workflows.',
-  'Developed admin dashboards for operational visibility and healthcare workflows.',
-  'Implemented Redux Toolkit state management for predictable frontend data flow.',
-  'Delivered responsive, cross-browser compatible UIs for mobile, tablet, and desktop.',
-  'Collaborated in Agile Scrum with designers, QA, and product stakeholders.',
+export const skillGroups = [
+  {
+    title: 'Frontend',
+    icon: LayoutTemplate,
+    skills: ['React.js', 'Next.js', 'JavaScript ES6+', 'HTML5', 'CSS3', 'Tailwind CSS'],
+    featured: true,
+  },
+  { title: 'State Management', icon: Layers, skills: ['Redux Toolkit', 'Context API'] },
+  { title: 'Backend', icon: Server, skills: ['Node.js', 'Express.js', 'REST APIs', 'JWT', 'Middleware'] },
+  { title: 'Database', icon: Database, skills: ['MongoDB', 'MongoDB Atlas', 'MySQL', 'SQL'] },
+  { title: 'Tools', icon: Wrench, skills: ['Git', 'GitHub', 'Bitbucket', 'Jira', 'Postman', 'Vite', 'Vercel'] },
+  {
+    title: 'AI Development Tools',
+    icon: Bot,
+    skills: ['Claude Code', 'Cursor', 'GitHub Copilot', 'ChatGPT', 'OpenAI Codex'],
+    wide: true,
+  },
 ];
 
+export const experience = {
+  company: 'MyCLNQ Health',
+  location: 'Pune, India',
+  roles: [
+    {
+      title: 'Software Engineer – Frontend',
+      period: 'Sep 2025 – Present',
+      current: true,
+      highlights: [
+        'Developed healthcare applications and administrative portals using React.js and Next.js.',
+        'Integrated 20+ REST APIs across product workflows.',
+        'Implemented role-based access control and a library of reusable components.',
+        'Managed application state with Redux Toolkit.',
+        'Improved application performance and overall user experience.',
+        'Collaborated with QA, backend developers and cross-functional teams.',
+      ],
+      stack: ['React.js', 'Next.js', 'Redux Toolkit', 'REST APIs', 'Tailwind CSS'],
+    },
+    {
+      title: 'Frontend Developer Intern',
+      period: 'Dec 2024 – Aug 2025',
+      current: false,
+      highlights: ['Joined the frontend team as an intern and moved into a full-time engineering role.'],
+      stack: [],
+    },
+  ],
+};
+
+/*
+ * Projects
+ * - `links.github` / `links.live`: add URLs here and the buttons appear automatically.
+ * - `image`: import a screenshot (e.g. `import shot from '../assets/projects/footyscope.jpg'`)
+ *   and set `image: shot` to replace the illustrated preview with a real one.
+ */
 export const projects = [
   {
-    title: 'FV-CMD & FV-Provider',
-    eyebrow: 'Healthcare Dashboards',
+    id: 'fv-portals',
+    title: 'FV-CMD & FV-Provider Portals',
+    category: 'Healthcare · Work project at MyCLNQ Health',
     description:
-      'Admin and provider dashboard experiences for appointment scheduling, doctor onboarding, profile management, and role-aware workflows.',
-    tech: ['React.js', 'Redux Toolkit', 'Responsive UI', 'REST APIs'],
-    image: 'Healthcare Dashboard',
-    icon: LayoutDashboard,
+      'Healthcare management portals covering doctor onboarding, appointment management and day-to-day operational workflows.',
+    highlights: ['Doctor onboarding', 'Appointment management', 'Operational workflows'],
+    tech: ['React.js', 'Next.js', 'Redux Toolkit', 'REST APIs'],
+    preview: 'dashboard',
+    image: null,
+    links: { github: null, live: null },
+    note: 'Proprietary — code and product are private to MyCLNQ Health.',
   },
   {
-    title: 'Fantasy Sports Platform',
-    eyebrow: 'Interactive Sports Web App',
+    id: 'footyscope',
+    title: 'FootyScope',
+    category: 'Full-stack · Personal project',
     description:
-      'Developed a modern fantasy sports web application with reusable React components, responsive interactive UI, cross-browser compatibility, and performance-focused layouts for mobile, tablet, and desktop devices.',
-    tech: ['React.js', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3'],
-    image: 'Fantasy Sports Platform',
-    icon: Trophy,
+      'A full-stack football application for exploring statistics, teams, players, matches and league standings.',
+    highlights: ['Statistics', 'Teams & players', 'Matches', 'League standings'],
+    tech: ['React.js', 'Vite', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB'],
+    preview: 'standings',
+    image: null,
+    links: { github: null, live: null },
+    note: null,
   },
   {
-    title: 'PWD Tuljapur Website',
-    eyebrow: 'Public Sector Website',
-    description:
-      'Official responsive website focused on mobile-first layouts, SEO optimization, accessibility improvements, and fast content discovery.',
-    tech: ['React.js', 'Tailwind CSS', 'SEO', 'Accessibility'],
-    image: 'Government Website',
-    icon: ShieldCheck,
-  },
-];
-
-export const achievements = [
-  {
-    title: '25-35% faster',
-    description: 'Improved application performance through focused frontend optimization.',
-    icon: Zap,
-  },
-  {
-    title: '30% faster delivery',
-    description: 'Reduced development time by building reusable component patterns.',
-    icon: Blocks,
-  },
-  {
-    title: '15+ APIs integrated',
-    description: 'Connected production REST APIs into reliable frontend workflows.',
-    icon: Code2,
-  },
-  {
-    title: 'Healthcare scale',
-    description: 'Built applications used by hospitals, providers, and admin teams.',
-    icon: Activity,
+    id: 'medixplore',
+    title: 'Medixplore',
+    category: 'Content platform · Healthcare',
+    description: 'A healthcare content platform built on Next.js with content managed through Strapi CMS.',
+    highlights: ['Healthcare content', 'CMS-driven pages'],
+    tech: ['Next.js', 'Strapi CMS', 'Tailwind CSS'],
+    preview: 'articles',
+    image: null,
+    links: { github: null, live: null },
+    note: null,
   },
 ];
 
 export const education = [
   {
-    title: 'B.Tech Information Technology',
+    degree: 'Bachelor of Technology – Information Technology',
     institution: 'MGM University',
-    duration: '2021 - 2025',
-    detail: 'CGPA: 7.88',
-    icon: GraduationCap,
+    period: '2021 – 2025',
+    detail: 'CGPA 7.88 / 10',
   },
-  {
-    title: '12th HSC',
-    institution: 'Higher Secondary Certificate',
-    duration: 'Completed',
-    detail: '93.67%',
-    icon: Award,
-  },
-  {
-    title: '10th SSC',
-    institution: 'Secondary School Certificate',
-    duration: 'Completed',
-    detail: '94.20%',
-    icon: BriefcaseBusiness,
-  },
-];
-
-export const contactMethods = [
-  { label: 'Email', value: 'deodikarvarad@gmail.com', href: 'mailto:deodikarvarad@gmail.com', icon: Mail },
-  { label: 'LinkedIn', value: 'linkedin.com/in/varaddeodikar23', href: 'https://www.linkedin.com/in/varaddeodikar23/', icon: BriefcaseBusiness },
-  { label: 'GitHub', value: 'github.com/deodikarvarad', href: 'https://github.com/deodikarvarad', icon: Code2 },
-];
-
-export const stats = [
-  { value: '1+', label: 'Year React Experience' },
-  { value: '15+', label: 'APIs Integrated' },
-  { value: '35%', label: 'Performance Gains' },
-  { value: '30%', label: 'Faster Delivery' },
 ];

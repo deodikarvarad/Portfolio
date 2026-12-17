@@ -1,0 +1,13 @@
+# Dependencies & build output
+node_modules
+dist
+
+# Environment files (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+*.log
+.vercel

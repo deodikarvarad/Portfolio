@@ -1,23 +1,21 @@
-import { motion } from 'framer-motion';
+import Reveal from './Reveal.jsx';
 
-export default function SectionHeading({ eyebrow, title, description, align = 'left' }) {
-  const alignment = align === 'center' ? 'mx-auto text-center' : '';
-
+/**
+ * Numbered section header: `01 / About` eyebrow, a title, and optional intro.
+ * `id` is used to label the parent section for assistive tech.
+ */
+export default function SectionHeading({ index, eyebrow, title, description, id, className = '' }) {
   return (
-    <motion.div
-      className={`max-w-3xl ${alignment}`}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.35 }}
-      transition={{ duration: 0.55, ease: 'easeOut' }}
-    >
-      <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-600 dark:text-mint-400">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-extrabold tracking-normal text-ink-900 dark:text-white sm:text-4xl">
+    <Reveal className={`max-w-2xl ${className}`}>
+      <p className="eyebrow flex items-center gap-3">
+        <span className="text-accent">{index}</span>
+        <span className="h-px w-8 bg-line" aria-hidden="true" />
+        {eyebrow}
+      </p>
+      <h2 id={id} className="mt-5 text-balance text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
         {title}
       </h2>
-      {description ? (
-        <p className="mt-4 text-base leading-8 text-slate-600 dark:text-slate-300 sm:text-lg">{description}</p>
-      ) : null}
-    </motion.div>
+      {description ? <p className="mt-4 text-pretty text-base leading-relaxed text-muted">{description}</p> : null}
+    </Reveal>
   );
 }

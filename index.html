@@ -1,24 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Varad Prasad Deodikar — Frontend Developer | React.js</title>
     <meta
       name="description"
-      content="Varad Deodikar is a Frontend React Developer building performant, accessible, and responsive healthcare applications with React.js, Redux Toolkit, and Tailwind CSS."
+      content="Varad Prasad Deodikar is a Frontend Developer in Pune, India with 2+ years of experience building responsive, scalable web applications with React.js, Next.js, Redux Toolkit and Tailwind CSS."
     />
-    <meta name="theme-color" content="#0f172a" />
-    <meta property="og:title" content="Varad Deodikar | Frontend React Developer" />
+    <meta name="author" content="Varad Prasad Deodikar" />
+    <meta
+      name="keywords"
+      content="Varad Deodikar, Frontend Developer, React Developer, React.js, Next.js, Redux Toolkit, Tailwind CSS, JavaScript, Pune"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+    <link rel="canonical" href="%SITE_URL%/" data-requires-site-url />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Varad Prasad Deodikar" />
+    <meta property="og:title" content="Varad Prasad Deodikar — Frontend Developer" />
     <meta
       property="og:description"
-      content="Portfolio of Varad Deodikar, a Frontend React Developer focused on React.js, Redux Toolkit, performance optimization, and responsive UI development."
+      content="Frontend Developer crafting modern web experiences with React.js, Next.js, Redux Toolkit and Tailwind CSS."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE_URL%/" data-requires-site-url />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Varad Prasad Deodikar — Frontend Developer" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Varad Prasad Deodikar — Frontend Developer" />
+    <meta
+      name="twitter:description"
+      content="Frontend Developer crafting modern web experiences with React.js, Next.js, Redux Toolkit and Tailwind CSS."
+    />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Varad Deodikar | Frontend React Developer</title>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Fonts: preconnect + display=swap keeps text visible while they load -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+
+    <!-- Apply the saved theme before first paint (dark is the default) -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark');
+      } catch (e) {}
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Varad Prasad Deodikar",
+        "jobTitle": "Frontend Developer",
+        "worksFor": { "@type": "Organization", "name": "MyCLNQ Health" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressRegion": "Maharashtra", "addressCountry": "IN" },
+        "sameAs": ["https://www.linkedin.com/in/varaddeodikar23", "https://github.com/deodikarvarad"]
+      }
+    </script>
   </head>
   <body>
+    <noscript>This portfolio needs JavaScript enabled to display.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

@@ -1,104 +1,92 @@
-import { motion } from 'framer-motion';
-import { ArrowRight, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowDown, ArrowRight, Download, MapPin } from 'lucide-react';
 import Button from '../components/Button.jsx';
-import Container from '../components/Container.jsx';
+import CodeWindow from '../components/CodeWindow.jsx';
+import SocialLinks from '../components/SocialLinks.jsx';
 import { siteConfig } from '../constants/site.js';
-import { stats } from '../data/portfolioData.js';
-import profileImage from '../assets/varad-profile.jpeg';
-
-const socials = [
-  { label: 'LinkedIn', href: siteConfig.linkedin, icon: Linkedin },
-  { label: 'GitHub', href: siteConfig.github, icon: Github },
-  { label: 'Email', href: `mailto:${siteConfig.email}`, icon: Mail },
-];
+import { hero, stats } from '../data/portfolioData.js';
 
 export default function Hero() {
   return (
-    <div id="home" className="relative overflow-hidden pt-28 sm:pt-32">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,rgba(37,99,235,0.16),transparent_32%),radial-gradient(circle_at_80%_0%,rgba(20,184,166,0.16),transparent_28%)] dark:bg-[radial-gradient(circle_at_20%_20%,rgba(45,212,191,0.16),transparent_32%),radial-gradient(circle_at_80%_0%,rgba(37,99,235,0.18),transparent_28%)]" />
-      <Container className="grid min-h-[calc(100vh-7rem)] items-center gap-12 pb-16 lg:grid-cols-[1.05fr_0.95fr]">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-        >
-          <p className="inline-flex rounded-lg border border-brand-500/20 bg-brand-500/10 px-4 py-2 text-sm font-bold text-brand-600 dark:border-mint-400/20 dark:bg-mint-400/10 dark:text-mint-400">
-            Available for Frontend React Developer roles
-          </p>
-          <h1 className="mt-6 max-w-4xl text-4xl font-extrabold tracking-normal text-ink-900 dark:text-white sm:text-5xl lg:text-6xl">
-            {siteConfig.name}
-          </h1>
-          <p className="mt-4 text-2xl font-bold text-brand-600 dark:text-mint-400 sm:text-3xl">{siteConfig.role}</p>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-            I build polished, responsive, and high-performing React interfaces for real production workflows,
-            with hands-on experience in healthcare products, dashboard systems, API-driven UI, and reusable component architecture.
+    <section id="home" aria-labelledby="hero-title" className="relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-grid" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-glow" aria-hidden="true" />
+
+      <div className="shell grid min-h-[100svh] items-center gap-16 pb-20 pt-32 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:pt-28">
+        <div>
+          <p className="flex animate-fade-up flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+            <span className="inline-flex items-center gap-2">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inset-0 animate-pulse-ring rounded-full bg-accent" />
+                <span className="relative h-2 w-2 rounded-full bg-accent" />
+              </span>
+              {siteConfig.role} · {siteConfig.roleDetail}
+            </span>
+            <span className="hidden h-3 w-px bg-line sm:block" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin size={14} aria-hidden="true" />
+              {siteConfig.location}
+            </span>
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href={siteConfig.resumeUrl} download>
-              <Download size={18} aria-hidden="true" />
-              Resume Download
+          <h1
+            id="hero-title"
+            className="mt-7 animate-fade-up text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.035em] text-fg [animation-delay:80ms] sm:text-6xl lg:text-7xl"
+          >
+            {siteConfig.name}
+          </h1>
+
+          <p className="mt-5 max-w-xl animate-fade-up text-balance text-2xl leading-snug tracking-tight text-muted [animation-delay:160ms] sm:text-[1.75rem]">
+            {hero.headline.lead}{' '}
+            <span className="font-serif text-[1.2em] italic text-fg">{hero.headline.accent}</span> {hero.headline.tail}
+          </p>
+
+          <p className="mt-6 max-w-lg animate-fade-up text-pretty text-base leading-relaxed text-muted [animation-delay:240ms]">
+            {hero.intro}
+          </p>
+
+          <div className="mt-9 flex animate-fade-up flex-wrap items-center gap-3 [animation-delay:320ms]">
+            <Button href="#projects">
+              View Projects
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </Button>
             <Button href="#contact" variant="secondary">
               Contact Me
-              <ArrowRight size={18} aria-hidden="true" />
+            </Button>
+            <Button href={siteConfig.resumeUrl} download={siteConfig.resumeFileName} variant="ghost" className="px-1 sm:px-3">
+              <Download size={16} aria-hidden="true" />
+              Download Resume
             </Button>
           </div>
 
-          <div className="mt-7 flex items-center gap-3">
-            {socials.map((social) => {
-              const Icon = social.icon;
-              return (
-                <a
-                  key={social.label}
-                  href={social.href}
-                  target={social.href.startsWith('http') ? '_blank' : undefined}
-                  rel={social.href.startsWith('http') ? 'noreferrer' : undefined}
-                  aria-label={social.label}
-                  className="focus-ring grid h-11 w-11 place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:-translate-y-1 hover:border-brand-500 hover:text-brand-600 dark:border-slate-700 dark:bg-white/5 dark:text-slate-200 dark:hover:border-mint-400 dark:hover:text-mint-400"
-                >
-                  <Icon size={20} aria-hidden="true" />
-                </a>
-              );
-            })}
+          <div className="mt-10 flex animate-fade-up flex-wrap items-center gap-x-8 gap-y-6 [animation-delay:400ms]">
+            <SocialLinks include={['GitHub', 'LinkedIn']} />
+            <span className="hidden h-8 w-px bg-line sm:block" aria-hidden="true" />
+            <dl className="flex gap-8">
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <dt className="sr-only">{stat.label}</dt>
+                  <dd className="text-2xl font-semibold tracking-tight text-fg">{stat.value}</dd>
+                  <dd className="mt-0.5 max-w-[7rem] text-xs leading-snug text-subtle" aria-hidden="true">
+                    {stat.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="relative mx-auto w-full max-w-lg"
-          initial={{ opacity: 0, scale: 0.94 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.7, delay: 0.1, ease: 'easeOut' }}
-        >
-          <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-soft dark:border-slate-800 dark:bg-white/[0.04]">
-            <div className="overflow-hidden rounded-lg bg-gradient-to-br from-ink-900 via-brand-600 to-mint-400 p-1">
-              <div className="rounded-lg bg-slate-950 text-white">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-lg">
-                  <img
-                    src={profileImage}
-                    alt="Varad Deodikar"
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent p-6">
-                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-mint-400">
-                      Frontend React Developer
-                    </p>
-                    <h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">Frontend-focused product builder</h2>
-                  </div>
-                </div>
-                <div className="grid grid-cols-2 gap-3 p-4 sm:p-5">
-                  {stats.map((stat) => (
-                    <div key={stat.label} className="rounded-lg bg-white/10 p-4 ring-1 ring-white/10">
-                      <p className="text-2xl font-extrabold text-mint-400">{stat.value}</p>
-                      <p className="mt-1 text-xs font-semibold leading-5 text-slate-200">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </Container>
-    </div>
+        <div className="mx-auto w-full max-w-md animate-fade-up pl-4 [animation-delay:300ms] sm:pl-8 lg:max-w-none lg:pl-0">
+          <CodeWindow />
+        </div>
+      </div>
+
+      <a
+        href="#about"
+        aria-label="Scroll to About section"
+        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 rounded-full p-2 text-subtle transition-colors hover:text-fg lg:block"
+      >
+        <ArrowDown size={18} className="animate-bounce" aria-hidden="true" />
+      </a>
+    </section>
   );
 }
